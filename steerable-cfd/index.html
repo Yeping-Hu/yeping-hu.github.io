@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Making Pretrained CFD Surrogates Steerable · NeurIPS 2026 PTA poster</title>
-<meta name="description" content="Poster page: a frozen CFD surrogate drifts out of phase; rotating its sparse-autoencoder features at test time brings it back. Paper, poster PDF and links.">
+<meta name="description" content="Poster page: a frozen CFD surrogate drifts out of phase; rotating its sparse-autoencoder features at test time brings it back. Paper, journal version, poster PDF and links.">
 <link rel="canonical" href="https://yeping-hu.github.io/steerable-cfd/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Making Pretrained CFD Surrogates Steerable">
@@ -104,6 +104,8 @@
   details p { font-size: 15.5px; }
 
   .bib { position: relative; }
+  .bib-label { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+  .bib + .bib-label { margin-top: 22px; }
   pre {
     margin: 0; padding: 14px 16px; overflow-x: auto;
     border-radius: 6px; background: #f5f5f5; border: 1px solid var(--line);
@@ -153,6 +155,10 @@
       <a class="btn primary" href="https://openreview.net/pdf?id=b3BEwV8ymw">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6zM14 3.5V8h4.5zM8.5 12v1.6h9V12zm0 3.2v1.6h9v-1.6zm0 3.2V20h6v-1.6z"/></svg>
         Read the paper
+      </a>
+      <a class="btn" href="https://iopscience.iop.org/article/10.1088/2632-2153/ae9fb6/meta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>
+        Journal version
       </a>
       <a class="btn" href="assets/poster.pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg>
@@ -225,6 +231,22 @@
 
   <section>
     <h2>Cite</h2>
+    <p class="bib-label">Journal version</p>
+    <div class="bib">
+<pre id="bibtex-journal">@article{hu2026sparse,
+  title   = {Sparse autoencoders as a steering basis for phase
+             synchronization in graph-based {CFD} surrogates},
+  author  = {Hu, Yeping and Glatt, Ruben and Liu, Shusen},
+  journal = {Machine Learning: Science and Technology},
+  volume  = {7},
+  number  = {5},
+  pages   = {055020},
+  year    = {2026},
+  doi     = {10.1088/2632-2153/ae9fb6}
+}</pre>
+      <button type="button" class="copy" data-copy="bibtex-journal">Copy BibTeX</button>
+    </div>
+    <p class="bib-label">Workshop paper</p>
     <div class="bib">
 <pre id="bibtex">@inproceedings{hu2026steerable,
   title     = {Making Pretrained {CFD} Surrogates Steerable: Sparse
@@ -235,7 +257,7 @@
   year      = {2026},
   url       = {https://openreview.net/forum?id=b3BEwV8ymw}
 }</pre>
-      <button type="button" class="copy" id="copy-bib">Copy BibTeX</button>
+      <button type="button" class="copy" data-copy="bibtex">Copy BibTeX</button>
     </div>
   </section>
 
@@ -257,20 +279,21 @@
 </footer>
 
 <script>
-  document.getElementById("copy-bib").addEventListener("click", async (e) => {
-    const btn = e.currentTarget;
-    const text = document.getElementById("bibtex").textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.textContent = "Copied";
-    } catch {
-      const r = document.createRange();
-      r.selectNodeContents(document.getElementById("bibtex"));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = "Selected: press Copy";
-    }
-    setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 2200);
-  });
+  for (const btn of document.querySelectorAll(".copy")) {
+    btn.addEventListener("click", async () => {
+      const pre = document.getElementById(btn.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        btn.textContent = "Copied";
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(pre);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = "Selected: press Copy";
+      }
+      setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 2200);
+    });
+  }
 </script>
 </body>
 </html>
